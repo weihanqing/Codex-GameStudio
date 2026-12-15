@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Game Studio"
+  short_description: "使用游戏工作室的策划、原型、开发、美术评审与测试流程"
+  default_prompt: "用 $codex-game-studio 选择合适的工作流，完成我的游戏开发任务。"

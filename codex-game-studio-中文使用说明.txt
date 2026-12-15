@@ -1,0 +1,61 @@
+﻿Codex Game Studio  |  中文安装与使用说明
+技能名称  codex-game-studio
+
+一、安装
+
+1. 将 codex-game-studio.zip 解压到临时文件夹。
+2. 打开用户的 Codex 技能目录。Windows 可在资源管理器地址栏输入
+   %USERPROFILE%\.codex\skills
+   macOS 和 Linux 默认目录为 ~/.codex/skills
+   如已自定义 CODEX_HOME，请使用该目录下的 skills 文件夹。
+3. 将解压后的 codex-game-studio 文件夹整个复制进去。已存在同名文件夹时请先备份。
+4. 检查目录层级。以 Windows 为例，入口应为
+   %USERPROFILE%\.codex\skills\codex-game-studio\SKILL.md
+5. 打开 Codex 新对话，输入 $codex-game-studio 选择技能。
+   没有显示时，请检查是否多套了一层同名文件夹，然后重启 Codex。
+
+二、直接复制到 Codex 的示例
+
+了解已有项目
+$codex-game-studio adopt 只读梳理当前游戏的入口、核心模块与主要依赖。
+
+设计新玩法
+$codex-game-studio brainstorm 设计三个单手操作的休闲小游戏，说明玩家目标和失败条件。
+
+制作离线原型
+$codex-game-studio prototype 在新目录做一个收集星星的 Three.js 小游戏，支持计分、失败和重试。
+
+评审游戏界面
+$codex-game-studio team-ui 检查背包页面的操作路径、空状态和小屏适配，先列出问题。
+
+编写测试计划
+$codex-game-studio qa-plan 为新手引导编写测试清单，覆盖中断、恢复和重复领取。
+
+三、工作流与角色
+
+共 75 个工作流和 49 个角色。查看技能目录下的 references/catalog.md 可浏览英文目录。
+可以直接用中文描述任务，由 Codex 选择流程。团队流程默认在一个会话内按不同角色依次评审。
+
+四、可选的命令行工具
+
+如需运行脚本，请安装 Python 3.8 或更高版本。在 codex-game-studio 目录打开终端。
+若系统使用 python3，请将下列命令中的 python 替换为 python3。
+
+检查目录完整性
+python -X utf8 scripts/studio.py --check
+
+查找工作流
+python -X utf8 scripts/studio.py team-ui
+python -X utf8 scripts/studio.py --search design
+
+创建独立示例工程
+python -X utf8 scripts/new_game.py "../star-demo" --title "云端信使" --question "左右切换航线是否直观" --tune
+
+输出目录必须尚未存在。完成后用支持 WebGL 2 的浏览器打开输出目录中的 index.html。
+模板包含本地 Three.js 文件。其他引擎工程仍需相应的开发环境。
+参考资料里的 [manual step] 表示手动步骤，[external tooling] 表示未随包提供的集成。
+这两类标记不能直接当作终端命令运行。
+
+五、许可
+
+转发时请保留包内 LICENSE 及示例工程自带的许可证。

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@TITLE@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#24365a;color:white;font:600 16px/1.5 system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas{display:block;touch-action:none}header,footer,section{position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 8px #18305f80}
+header{top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;padding:0 5%;align-items:center;font-variant-numeric:tabular-nums}
+header span,button{border-radius:40px;background:#132b51b8;padding:8px 18px}button{color:white;border:none;font:inherit;pointer-events:auto;cursor:pointer}
+section{top:11%;width:fit-content;max-width:95%;margin:auto;padding:12px 32px 21px;border-radius:28px;background:linear-gradient(150deg,#12294ce8,#24426cbf);box-shadow:0 8px 22px #13234d26;border:1px solid #ffffff4d}h1{font-size:clamp(28px,5vw,50px);letter-spacing:.08em;margin:0}p{margin:6px 12px 18px}#go{background:#ffe587;color:#213554;min-width:145px;padding:12px 26px;box-shadow:0 4px 0 #c88941}
+footer{width:fit-content;max-width:96%;margin:auto;background:#172e50c9;border-radius:24px;padding:8px 18px;bottom:max(15px,env(safe-area-inset-bottom));font-size:14px}#note:empty{display:none}#note{color:#fff3ae;margin-bottom:5px;font-size:22px}
+[hidden]{display:none!important}@media(max-height:480px){section{top:5%;padding:5px 16px 12px}p{margin:2px 0 8px}h1{font-size:26px}#go{padding:6px 16px}}
+</style>
+<canvas id="game" aria-label="飞行航线"></canvas>
+<header><span id="score"></span><button id="pause" hidden>暂停</button><span id="life"></span></header>
+<section id="panel"><h1 id="title">@TITLE@</h1><p id="sub">穿过 8 个金环，最多漏掉 2 个</p><button id="go">开始飞行</button></section>
+<footer><div id="note"></div>← → 切换航线 · 也可点画面左右两侧</footer>
+<script src="vendor/three.js"></script>
+<script src="config.js"></script>
+@TUNE@
+<script src="game.js"></script>
+</html>
